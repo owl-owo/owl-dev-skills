@@ -1,0 +1,52 @@
+# owl-dev-skills
+
+个人**软件开发相关**的 **Agent Skills** 集合仓库（纯 `SKILL.md` 规范，无自定义安装器与运行时依赖），通过 **CC Switch** 按需勾选安装到 Antigravity / Claude Code / Codex CLI 等工具。
+
+---
+
+## Skills 分类总表
+
+### 思维与分析
+
+| Skill | 状态 | 说明 |
+| :--- | :--- | :--- |
+| [`owl-rational-critic`](./skills/owl-rational-critic/SKILL.md) | `WIP` | 基于第一性原理客观剖析需求、代码与架构假设，敢于反驳并给出更简替代解 |
+
+### 编程语言与性能
+
+| Skill | 状态 | 说明 |
+| :--- | :--- | :--- |
+| [`owl-cpp17-perf-audit`](./skills/owl-cpp17-perf-audit/SKILL.md) | `WIP` | 检查 C++ 项目是否充分运用 C++17 性能优势写法与现代惯用法 |
+
+### 文档与表达
+
+| Skill | 状态 | 说明 |
+| :--- | :--- | :--- |
+| [`owl-readme-polish`](./skills/owl-readme-polish/SKILL.md) | `WIP` | 优化 GitHub README 的结构层次、信息密度与视觉呈现 |
+
+---
+
+## 目录设计原则
+
+* **物理单层扁平**：所有 Skill 位于 `skills/owl-<name>/SKILL.md`，100% 兼容 CC Switch 与开放 Agent Skills 自动扫描。
+* **统一 `owl-` 前缀**：一眼区分个人私有 Skill 与团队底座（`rail-*`）及社区第三方 Skill，彻底避免重名覆盖。
+* **渐进式披露**：单个 Skill 保持 `SKILL.md` 精简，大段规则清单按需放入同目录 `references/`，确定性辅助脚本放入 `scripts/`，静态素材放入 `assets/`（不建空目录）。
+
+---
+
+## 使用方式（CC Switch）
+
+1. 在 **CC Switch** 的 Skills 管理页添加本仓库地址：`https://github.com/owl-owo/owl-dev-skills`（扫描子目录 `skills`）。
+2. 按需勾选状态为 `Ready` 的 Skill 一键启用到目标 AI 工具。
+
+---
+
+## 如何扩展（新增一个 Skill）
+
+1. **新建目录**：在 `skills/` 下创建 `skills/owl-<name>/SKILL.md`，在顶部编写 YAML frontmatter（`name` 须以 `owl-` 开头且与目录名完全一致，填写清晰的 `description`）。
+2. **登记索引**：在本 `README.md` 对应分类表中添加一行链接与状态（`WIP` 或 `Ready`）。
+3. **运行校验**：
+   ```bash
+   python3 scripts/validate.py
+   ```
+   校验通过后提交即可，在 CC Switch 中刷新列表便可看到新 Skill。
