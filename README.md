@@ -10,7 +10,7 @@
 
 | Skill | 状态 | 说明 |
 | :--- | :--- | :--- |
-| [`owl-rational-critic`](./skills/owl-rational-critic/SKILL.md) | `WIP` | 基于第一性原理客观剖析需求、代码与架构假设，敢于反驳并给出更简替代解 |
+| [`owl-analyze`](./skills/owl-analyze/SKILL.md) | `Ready` | 基于第一性原理理性、客观剖析问题、需求与技术方案，剥离假设并给出最简替代解（[中文说明](./skills/owl-analyze/README.md)） |
 
 ### 编程语言与性能
 
