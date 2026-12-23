@@ -68,7 +68,7 @@ Skill 名称为 `owl-beautify-readme`。适用于重构、更新品牌和视觉�
 
 开工前读 [GitHub 画布](references/github-readme-canvas.md) 和 [SVG 制作](references/svg-production.md)。SVG 用于主视觉、章头、图解及确定性模块，PNG/WebP 用于截图、生成图、照片及复杂合成。GIF 用于须在 GitHub 直接播放的已批准动画。
 
-混合方式阅读[混合 SVG 合成](references/hybrid-svg-production.md)。需要生成新主体时，使用 `imagegen` 或内置生图，均不可用时告知用户并退回纯 SVG。精确文案留在矢量层或 Markdown。正文、命令、表格、链接和细节保留在 Markdown。
+混合方式阅读[混合 SVG 合成](references/hybrid-svg-production.md)。需要生成新主体时，优先使用当前 Agent 环境已有的生图工具。没有生图工具或调用失败时，说明情况并提供使用现有素材或纯 SVG 的选择。精确文案留在矢量层或 Markdown。正文、命令、表格、链接和细节保留在 Markdown。
 
 全宽图优先 `1200` 单位 `viewBox`、`width="100%"`、系统字体、能传达用途的 alt 和一致的圆角。在 `900` CSS 像素宽度预览，关键信息至少 `20` SVG 单位，辅助标签至少 `18`。在 `360px` 宽下无法读清必要标签时降低密度、拆图或将细节移到 Markdown。
 

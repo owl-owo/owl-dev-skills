@@ -14,6 +14,7 @@
 | [SVG 制作](references/svg-production.md) | 画布、字号换算、组件示例与渲染验收 |
 | [混合 SVG 合成](references/hybrid-svg-production.md) | 生图、透明主体、发布格式和源文件 |
 | [GIF 动效](references/motion-production.md) | 动效确认、参数、JSON 示例、编码和验收 |
+| [抠图与合成脚本](scripts/hybrid.md) | 本地抠图与 PNG/WebP 合成 |
 | [README 审计脚本](scripts/audit_readme.md) | 调用方式、检查项和退出码 |
 | [GIF 渲染脚本](scripts/render_motion_gif.md) | 依赖、参数和输出 |
 | [Codex 界面配置](agents/openai.md) | 显示名称、简介和默认调用提示的中文对照 |

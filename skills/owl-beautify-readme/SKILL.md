@@ -44,11 +44,11 @@ For a hero, large banner, showcase board, or expressive title system where both 
 > Which implementation would you like?
 >
 > - **Pure SVG** — fully deterministic, lightweight, sharply scalable, easy to edit, and best for typography, diagrams, code, icons, and geometric or pixel-art scenes. It does not use image generation and is weaker for realistic people, hair, organic texture, complex materials, or cinematic lighting.
-> - **Hybrid SVG composition** — use SVG for layout and typography, optionally use ImageGen for a project-specific raster subject, remove its background when appropriate, and compose the layers into a final PNG/WebP. It supports richer characters, materials, and lighting, but is heavier, partly stochastic, and requires generation plus visual validation. Keep the SVG layout source and transparent subject PNG.
+> - **Hybrid SVG composition** — use SVG for layout and typography, optionally use image generation for a project-specific raster subject, remove its background when appropriate, and compose the layers into a final PNG/WebP. It supports richer characters, materials, and lighting, but is heavier, partly stochastic, and requires generation plus visual validation. Keep the SVG layout source and transparent subject PNG.
 
 Do not ask this question when the user already chose an implementation, requested an audit, or the asset is obviously deterministic, such as a workflow, architecture diagram, badge, compact section header, or code-native illustration. Do not suggest hybrid composition merely to add decoration. Prefer real screenshots, outputs, logos, or existing project art over generated material.
 
-If the user delegates the decision, default to pure SVG unless generated or photographic material clearly communicates the repository's identity or mechanism better. Do not begin ImageGen work until the user selects hybrid composition or explicitly delegates the choice.
+If the user delegates the decision, default to pure SVG unless generated or photographic material clearly communicates the repository's identity or mechanism better. Do not begin image generation work until the user selects hybrid composition or explicitly delegates the choice.
 
 Hybrid composition is an implementation source, not normally the published SVG. Relative raster references inside SVG are unreliable across renderers, while base64-embedded raster layers can make the SVG unnecessarily large. Publish the verified final PNG/WebP by default and keep the SVG layout plus raster layers as editable sources.
 
@@ -112,11 +112,13 @@ Put what the project does and how to install/use it front and center. **Omit by 
 
 ### 7. Build the visual layer
 
+Resolve all bundled script paths relative to this installed Skill directory, independently of the current working directory.
+
 Read [references/github-readme-canvas.md](references/github-readme-canvas.md) and [references/svg-production.md](references/svg-production.md) before creating assets.
 
 - Use SVG for the hero, section banners, diagrams, and deterministic design modules.
 - Use PNG/WebP for screenshots, generated art, photo material, and complex compositing. Use GIF only for approved motion that must play directly on GitHub.
-- When hybrid composition is selected, read [references/hybrid-svg-production.md](references/hybrid-svg-production.md), use the `imagegen` Skill or built-in image generation if a new raster subject is needed, and keep exact copy out of the generated raster layer. If generation is required and neither is available, tell the user and fall back to pure SVG.
+- When hybrid composition is selected, read [references/hybrid-svg-production.md](references/hybrid-svg-production.md), first use a text-to-image tool already available in the current agent environment. Use the host tool through its supported interface, including any built-in generation agent it provides. Do not require a separately installed Skill. If the image tool is unavailable or generation fails, report the failure and offer existing material or pure SVG. Keep exact copy out of generated raster material.
 - Keep body copy, commands, tables, links, and details in Markdown.
 - Prefer a `1200`-unit-wide SVG `viewBox`, `width="100%"` embeds, system fonts, semantic alt text, and rounded containers. Treat the `viewBox` as a coordinate system, not the final pixel width: size and preview full-width assets at a conservative `900` CSS-pixel GitHub render. At that width, keep essential diagram text at least `20` SVG units and supporting labels at least `18`; text below that range must be nonessential. If a `360`-pixel mobile preview makes required labels unreadable, reduce density, split the visual, or move the detail into Markdown.
 - Use one reusable component grammar, but vary the art direction by repository theme.
@@ -171,7 +173,7 @@ Use $owl-beautify-readme to create one SVG hero and three section headers withou
 ```
 
 ```text
-Use $owl-beautify-readme to create a hybrid hero: SVG typography and layout, plus an ImageGen character cutout, with a final PNG and editable source layers.
+Use $owl-beautify-readme to create a hybrid hero: SVG typography and layout, plus an image generation character cutout, with a final PNG and editable source layers.
 ```
 
 ```text

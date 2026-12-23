@@ -26,12 +26,12 @@ Do not publish an SVG that depends on absolute paths, unresolved relative raster
 1. Freeze the repository story and visual system before generation.
 2. Define the raster subject's communication job. Write why it belongs to this project.
 3. Build the SVG layout first with a clearly reserved subject area.
-4. When a new subject is needed, use the `imagegen` Skill or built-in image generation. If neither is available, tell the user and fall back to pure SVG. Keep title text, body copy, labels, logos, and UI chrome out of the generated layer.
+4. When a new subject is needed, first use a text-to-image tool already available in the current agent environment. Use the host tool through its supported interface, including any built-in generation agent it provides. Do not require a separately installed Skill. If no tool is available or generation fails, report the failure and offer existing material or pure SVG. Keep title text, body copy, labels, logos, and UI chrome out of the generated layer.
 5. Generate the subject with its pose, gaze, crop, palette, lighting direction, and negative space matched to the SVG composition.
 6. Choose the background strategy:
    - Use chroma-key removal for simple opaque or hard-edged subjects.
    - Prefer matched-background generation when hair, fur, smoke, glass, translucency, reflections, or soft shadows do not require later repositioning.
-   - When using the `imagegen` Skill, follow its confirmation gate if true native transparency is required.
+   - Use the bundled color-key script for flat backgrounds and inspect edges.
 7. Save the final transparent subject inside the project, compose it with the SVG layout, and export one PNG/WebP.
 8. Inspect the transparent layer and final composition. Iterate with one targeted change at a time.
 
@@ -49,7 +49,14 @@ Constraints: one isolated subject; generous padding; no text; no letters; no log
 Background: perfectly flat solid key color with no gradient, texture, floor, reflection, or shadow
 ```
 
-When using the `imagegen` Skill, use its installed helper and documented parameters. Do not copy or fork its background-removal script into this Skill.
+Run from the installed Skill directory, using paths for the project files:
+
+```bash
+python3 scripts/prepare_subject.py input.png subject.png --key '#00ff00'
+python3 scripts/compose_hero.py layout.svg subject.png hero.png
+```
+
+The layout must contain exactly one SVG `<image id="hero-subject">` with its position and dimensions. Other SVG image references may use readable local raster images or data URIs. Local raster references are resolved relative to the layout and embedded temporarily; missing files and remote references fail. Output paths must not refer to the layout, subject, or any referenced image. Both scripts need Python 3 and Pillow; composition also needs `rsvg-convert`. Use the Python interpreter that has Pillow installed.
 
 ## Composition rules
 
@@ -82,4 +89,4 @@ For the final asset, verify:
 - meaningful alt text;
 - the design still feels native to the repository.
 
-Report the ImageGen mode used, final prompt, transparent asset path, composition source path, published asset path, and any intermediates intentionally retained.
+Report the image generation mode used, final prompt, transparent asset path, composition source path, published asset path, and any intermediates intentionally retained.

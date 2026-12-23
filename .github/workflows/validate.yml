@@ -14,3 +14,10 @@ jobs:
           python-version: "3.11"
       - name: Run 0-Token skill validator
         run: python3 scripts/validate.py
+      - name: Install test and rendering dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin ffmpeg
+          python -m pip install pytest Pillow
+      - name: Run skill tests
+        run: python -m pytest -q tests/owl-beautify-readme
