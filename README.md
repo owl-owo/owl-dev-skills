@@ -10,19 +10,13 @@
 
 | Skill | 状态 | 说明 |
 | :--- | :--- | :--- |
-| [`owl-analyze`](./skills/owl-analyze/SKILL.md) | `Ready` | 基于第一性原理理性、客观剖析问题、需求与技术方案，剥离假设并给出最简替代解（[中文说明](./skills/owl-analyze/README.md)） |
-
-### 编程语言与性能
-
-| Skill | 状态 | 说明 |
-| :--- | :--- | :--- |
-| [`owl-cpp17-perf-audit`](./skills/owl-cpp17-perf-audit/SKILL.md) | `WIP` | 检查 C++ 项目是否充分运用 C++17 性能优势写法与现代惯用法 |
+| [`owl-analyze`](./skills/owl-analyze/SKILL.md) | `Ready` | 基于第一性原理理性、客观剖析问题、需求与技术方案，剥离假设并给出最简替代解（[中文说明](./docs/owl-analyze/README.md)） |
 
 ### 文档与表达
 
 | Skill | 状态 | 说明 |
 | :--- | :--- | :--- |
-| [`owl-readme-polish`](./skills/owl-readme-polish/SKILL.md) | `WIP` | 优化 GitHub README 的结构层次、信息密度与视觉呈现 |
+| [`owl-beautify-readme`](./skills/owl-beautify-readme/SKILL.md) | `Ready` | 重构 GitHub README，或制作 SVG、混合合成图与可选 GIF（[中文说明](./docs/owl-beautify-readme/README.md)） |
 
 ---
 
@@ -30,6 +24,7 @@
 
 * **物理单层扁平**：所有 Skill 位于 `skills/owl-<name>/SKILL.md`，100% 兼容 CC Switch 与开放 Agent Skills 自动扫描。
 * **统一 `owl-` 前缀**：一眼区分个人私有 Skill 与团队底座（`rail-*`）及社区第三方 Skill，彻底避免重名覆盖。
+* **中文阅读文档**：统一以 `docs/<skill>/README.md` 为入口。单文件 Skill 可在入口写完说明，多文件 Skill 由入口列出大纲和各文件的中文译本。CC Switch 扫描 `skills/`，运行时文件不链接中文说明。
 * **渐进式披露**：单个 Skill 保持 `SKILL.md` 精简，大段规则清单按需放入同目录 `references/`，确定性辅助脚本放入 `scripts/`，静态素材放入 `assets/`（不建空目录）。
 
 ---

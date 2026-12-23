@@ -10,7 +10,8 @@ Checks:
    - `name` starts with required `owl-` prefix
    - `name` matches its parent directory name
    - `description` is non-empty and <= 1024 chars
-3. Relative Markdown links (`[label](./path)`) inside each `SKILL.md` exist.
+3. Relative Markdown links in runtime Markdown, the root README, and docs exist.
+   Runtime Markdown does not link to the human reading copies under `docs/`.
 4. `README.md` skill index links (`./skills/<name>/SKILL.md`) are in strict
    2-way sync with actual directories under `skills/`.
 """
@@ -20,9 +21,13 @@ from __future__ import annotations
 import re
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 SKILL_NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-REL_LINK_RE = re.compile(r"\[[^\]]+\]\((\./[^)#\s]+)\)")
+REL_LINK_RE = re.compile(
+    r"""\[[^\]]+\]\((?:<([^>\n]+)>|([^<>\s)]+))(?:\s+["'][^"'\n]*["'])?\)"""
+)
+NON_RELATIVE_LINK_RE = re.compile(r"^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|/|#)")
 README_SKILL_RE = re.compile(r"\(\./skills/([^/)\s]+)/SKILL\.md\)")
 REQUIRED_PREFIX = "owl-"
 MAX_DESCRIPTION_LEN = 1024
@@ -90,12 +95,26 @@ def _validate_skill_file(skill_file: Path, repo_root: Path) -> tuple[str, list[s
     elif len(desc) > MAX_DESCRIPTION_LEN:
         errors.append(f"{rel}: description 超过 {MAX_DESCRIPTION_LEN} 字符上限 ({len(desc)})")
 
-    for match in REL_LINK_RE.finditer(text):
-        target = (skill_file.parent / match.group(1)).resolve()
-        if not target.exists():
-            errors.append(f"{rel}: 相对路径链接不存在 -> {match.group(1)}")
-
     return name, errors
+
+
+def _validate_links(file: Path, repo_root: Path, *, runtime: bool = False) -> list[str]:
+    errors: list[str] = []
+    rel = file.relative_to(repo_root)
+    docs_dir = repo_root / "docs"
+    for bracketed, bare in REL_LINK_RE.findall(file.read_text(encoding="utf-8")):
+        link = bracketed or bare
+        if NON_RELATIVE_LINK_RE.match(link):
+            continue
+        path = re.split(r"[?#]", link, maxsplit=1)[0]
+        if not path:
+            continue
+        target = (file.parent / unquote(path)).resolve()
+        if not target.exists():
+            errors.append(f"{rel}: 相对路径链接不存在 -> {link}")
+        elif runtime and (target == docs_dir or docs_dir in target.parents):
+            errors.append(f"{rel}: Skill 运行时链接指向中文阅读文档 -> {link}")
+    return errors
 
 
 def validate_repo(repo_root: Path) -> list[str]:
@@ -126,6 +145,8 @@ def validate_repo(repo_root: Path) -> list[str]:
 
             name, file_errors = _validate_skill_file(skill_file, repo_root)
             errors.extend(file_errors)
+            for markdown_file in sorted(child.rglob("*.md")):
+                errors.extend(_validate_links(markdown_file, repo_root, runtime=True))
             if name:
                 if name in seen_names:
                     errors.append(f"skills/{child.name}/SKILL.md: 重复的 skill name {name!r}")
@@ -137,6 +158,7 @@ def validate_repo(repo_root: Path) -> list[str]:
         errors.append("缺少根目录 README.md")
     else:
         readme_text = readme_file.read_text(encoding="utf-8")
+        errors.extend(_validate_links(readme_file, repo_root))
         indexed_skills = set(README_SKILL_RE.findall(readme_text))
         missing_in_readme = sorted(actual_skill_dirs - indexed_skills)
         stale_in_readme = sorted(indexed_skills - actual_skill_dirs)
@@ -149,6 +171,8 @@ def validate_repo(repo_root: Path) -> list[str]:
                 f"README.md 索引表存在无效/已删除的 Skill 链接: {', '.join(stale_in_readme)}"
             )
 
+    for markdown_file in sorted((repo_root / "docs").rglob("*.md")):
+        errors.extend(_validate_links(markdown_file, repo_root))
     return errors
 
 
