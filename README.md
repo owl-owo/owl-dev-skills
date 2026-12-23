@@ -1,47 +1,26 @@
 # owl-dev-skills
 
-个人**软件开发相关**的 **Agent Skills** 集合仓库（纯 `SKILL.md` 规范，无自定义安装器与运行时依赖），通过 **CC Switch** 按需勾选安装到 Antigravity / Claude Code / Codex CLI 等工具。
+<img src="./assets/readme/hero.svg" width="100%" alt="owl-dev-skills 的两个开发技能：owl-analyze 和 owl-beautify-readme">
 
----
+面向软件开发的 Agent Skills 集合。按需安装 Skill，让 Agent 帮你分析技术问题、评估方案，或把 GitHub README 写清楚并制作配图。
 
-## Skills 分类总表
+## 选一个 Skill
 
-### 思维与分析
+| Skill | 状态 | 适用任务 | 中文指南 |
+| --- | --- | --- | --- |
+| [`owl-analyze`](./skills/owl-analyze/SKILL.md) | Ready | 从第一性原理分析需求、方案和故障，核对关键假设，给出可行的替代方案 | [阅读指南](./docs/owl-analyze/README.md) |
+| [`owl-beautify-readme`](./skills/owl-beautify-readme/SKILL.md) | Ready | 审计或改版 GitHub README，制作 SVG、混合合成图或 GIF | [阅读指南](./docs/owl-beautify-readme/README.md) |
 
-| Skill | 状态 | 说明 |
-| :--- | :--- | :--- |
-| [`owl-analyze`](./skills/owl-analyze/SKILL.md) | `Ready` | 基于第一性原理理性、客观剖析问题、需求与技术方案，剥离假设并给出最简替代解（[中文说明](./docs/owl-analyze/README.md)） |
+## 安装与使用
 
-### 文档与表达
+1. 在 **CC Switch → Skills → 仓库** 中添加 `https://github.com/owl-owo/owl-dev-skills`。
+2. 选择 Claude Code、Codex 或 Antigravity 等目标客户端，安装需要的 Skill。
+3. 在客户端的新会话中按名称调用 Skill，并说明要完成的任务。
 
-| Skill | 状态 | 说明 |
-| :--- | :--- | :--- |
-| [`owl-beautify-readme`](./skills/owl-beautify-readme/SKILL.md) | `Ready` | 重构 GitHub README，或制作 SVG、混合合成图与可选 GIF（[中文说明](./docs/owl-beautify-readme/README.md)） |
+例如，可以说「使用 `owl-analyze` 评估这两个重构方案，指出需要验证的关键假设」，也可以说「使用 `owl-beautify-readme` 优化当前仓库的 README」。
 
----
+## 与 ai-engineering-rail 配合
 
-## 目录设计原则
+**owl-dev-skills** 提供具体任务的做法，例如分析方案和制作项目文档。**ai-engineering-rail** 提供跨项目的研发流程，包括规划、执行、评审、质量门禁和提交规范。可以单独使用 owl Skills，也可以在 Rail 的研发流程中按需调用它们。 [ai-engineering-rail](https://github.com/owl-owo/ai-engineering-rail)
 
-* **物理单层扁平**：所有 Skill 位于 `skills/owl-<name>/SKILL.md`，100% 兼容 CC Switch 与开放 Agent Skills 自动扫描。
-* **统一 `owl-` 前缀**：一眼区分个人私有 Skill 与团队底座（`rail-*`）及社区第三方 Skill，彻底避免重名覆盖。
-* **中文阅读文档**：统一以 `docs/<skill>/README.md` 为入口。单文件 Skill 可在入口写完说明，多文件 Skill 由入口列出大纲和各文件的中文译本。CC Switch 扫描 `skills/`，运行时文件不链接中文说明。
-* **渐进式披露**：单个 Skill 保持 `SKILL.md` 精简，大段规则清单按需放入同目录 `references/`，确定性辅助脚本放入 `scripts/`，静态素材放入 `assets/`（不建空目录）。
-
----
-
-## 使用方式（CC Switch）
-
-1. 在 **CC Switch** 的 Skills 管理页添加本仓库地址：`https://github.com/owl-owo/owl-dev-skills`（扫描子目录 `skills`）。
-2. 按需勾选状态为 `Ready` 的 Skill 一键启用到目标 AI 工具。
-
----
-
-## 如何扩展（新增一个 Skill）
-
-1. **新建目录**：在 `skills/` 下创建 `skills/owl-<name>/SKILL.md`，在顶部编写 YAML frontmatter（`name` 须以 `owl-` 开头且与目录名完全一致，填写清晰的 `description`）。
-2. **登记索引**：在本 `README.md` 对应分类表中添加一行链接与状态（`WIP` 或 `Ready`）。
-3. **运行校验**：
-   ```bash
-   python3 scripts/validate.py
-   ```
-   校验通过后提交即可，在 CC Switch 中刷新列表便可看到新 Skill。
+新增 Skill 的目录与索引约定见 [仓库指南](./AGENTS.md)。

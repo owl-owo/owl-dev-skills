@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340"
+     role="img" aria-labelledby="title description">
+  <title id="title">owl-dev-skills</title>
+  <desc id="description">Agent Skills for software development: owl-analyze reviews proposals and owl-beautify-readme improves repository documentation.</desc>
+  <rect x="1" y="1" width="1198" height="338" rx="20" fill="#F6F2E8" stroke="#B9AE99" stroke-width="2"/>
+
+  <g id="identity" fill="#25231E" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="64" y="119" font-size="88" font-weight="720" letter-spacing="-3">owl-dev-skills</text>
+    <text x="68" y="172" font-size="35" fill="#5D5549">Agent Skills for software development</text>
+  </g>
+
+  <path d="M66 208H1134 M601 235V287" fill="none" stroke="#B9AE99" stroke-width="2"/>
+  <g id="skills" fill="#25231E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+     font-size="30">
+    <circle cx="76" cy="260" r="7" fill="#974625"/>
+    <text x="101" y="270">owl-analyze</text>
+    <circle cx="643" cy="260" r="7" fill="#974625"/>
+    <text x="668" y="270">owl-beautify-readme</text>
+  </g>
+</svg>
