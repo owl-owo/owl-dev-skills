@@ -20,4 +20,4 @@ jobs:
           sudo apt-get install -y librsvg2-bin ffmpeg
           python -m pip install pytest Pillow
       - name: Run skill tests
-        run: python -m pytest -q tests/owl-beautify-readme
+        run: python -m pytest -q tests/validator tests/owl-beautify-readme

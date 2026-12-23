@@ -6,7 +6,7 @@
 
 | 文件 | 阅读内容 |
 | --- | --- |
-| [SKILL.md](SKILL.md) | 工作模式、人工确认点、九步流程、验收标准与调用示例 |
+| [guide-zh.md](guide-zh.md) | 工作模式、人工确认点、九步流程、验收标准与调用示例 |
 | [内容架构](references/content-architecture.md) | 首屏三问、信息顺序和文案删减 |
 | [视觉方向](references/visual-direction.md) | 从项目语义推导配色、字体、母题与构图 |
 | [项目原生主视觉](references/project-native-hero.md) | 首屏信息结构、构图和真实证据的摆放 |

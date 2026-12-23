@@ -12,7 +12,8 @@ Checks:
    - `description` is non-empty and <= 1024 chars
 3. Relative Markdown links in runtime Markdown, the root README, and docs exist.
    Runtime Markdown does not link to the human reading copies under `docs/`.
-4. `README.md` skill index links (`./skills/<name>/SKILL.md`) are in strict
+4. Human-facing docs must not contain files named `SKILL.md`.
+5. `README.md` skill index links (`./skills/<name>/SKILL.md`) are in strict
    2-way sync with actual directories under `skills/`.
 """
 
@@ -172,6 +173,10 @@ def validate_repo(repo_root: Path) -> list[str]:
             )
 
     for markdown_file in sorted((repo_root / "docs").rglob("*.md")):
+        if markdown_file.name == "SKILL.md":
+            errors.append(
+                f"{markdown_file.relative_to(repo_root)}: 中文文档不能命名为 SKILL.md，避免被误识别为 Skill"
+            )
         errors.extend(_validate_links(markdown_file, repo_root))
     return errors
 
