@@ -1,8 +1,9 @@
 ---
 name: owl-learn
 description: >-
-  Use when someone wants a learning roadmap, hands-on practice, feedback
-  on an attempt, or to resume learning a subject, project, or skill.
+  Use when someone wants a learning or professional development roadmap,
+  hands-on practice, feedback on an attempt, or to resume learning a
+  subject, project, or skill.
   Applies across technical, conceptual, and creative domains. Skip routine
   factual questions and requests to do the work without a learning goal.
 ---
@@ -25,6 +26,31 @@ ends with the plan. Respect explicit requests for a demonstration or solution.
   task, what to observe, and how to tell when to move on. Keep later exercises
   open to evidence from practice. Avoid fixed lesson counts or a full course
   of speculative assignments.
+
+## Make a professional roadmap searchable
+
+For a new field or a professional development plan, orient the learner before
+choosing tools. Skip this survey for a single exercise or routine follow-up.
+
+- Identify the work practitioners do, the decisions they own and the evidence
+  of competence. Map the learner's experience to those tasks. Separate reported
+  experience, demonstrated skills and open questions. Show prerequisites,
+  shared foundations and optional specializations without inventing job grades.
+- When research is requested or the route depends on unfamiliar or changing
+  facts, check primary sources such as standards, curricula and official
+  manuals. Respect offline requests. Link the relevant section beside the
+  capability it supports, explain what to learn from it and flag version
+  constraints. Label your suggested sequence as a recommendation. Mark
+  unverified claims or inaccessible sources instead of inventing citations.
+- Make the map useful for lookup. Pair each major capability with a real
+  task, a way to demonstrate it and the terms practitioners search for.
+  Include local names, English terms and common acronyms where useful. Give
+  a few copyable search queries for difficult topics, using public terms
+  rather than private project details.
+- For a saved plan, link from the entry to any substantial reference notes.
+  Keep terms, cases and evidence easy to find with ordinary text search.
+  Extend the existing route when new evidence changes it. Avoid a second
+  syllabus, a mandatory directory tree or a separate search service.
 
 ## Coach one attempt at a time
 
@@ -59,7 +85,7 @@ unfamiliar example and justify the boundary with a counterexample.
   entry for that subject. If a new record needs a path, ask where to save it
   and wait before writing. If several entries fit, let the learner choose.
   Do not assume the current project is the destination.
-- For a new subject, start with just the chosen directory and `README.md`.
+- For a new subject, start with the chosen directory and `README.md`.
   Preserve existing structures, unrelated content and learner edits. If the
   destination conflicts with unrelated files, clarify before writing.
 - Keep one entry with the goal, route, current milestone, last observed result,
