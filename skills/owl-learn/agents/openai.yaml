@@ -1,0 +1,4 @@
+interface:
+  display_name: "Learn by Doing"
+  short_description: "Plan a learning path and get feedback on your attempts"
+  default_prompt: "Use $owl-learn to plan a skill I want to learn, help me reason through a first exercise, and let me try before giving feedback."

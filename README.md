@@ -2,7 +2,7 @@
 
 <img src="./assets/readme/hero.svg" width="100%" alt="owl-dev-skills 开发技能示例：owl-analyze 和 owl-beautify-readme">
 
-面向软件开发的 Agent Skills 集合。按需安装 Skill，让 Agent 帮你分析技术问题、评估方案、优化文本提示词，或把 GitHub README 写清楚并制作配图。
+面向软件开发的 Agent Skills 集合。按需安装 Skill，让 Agent 帮你分析技术问题、评估方案、优化文本提示词、规划学习与复盘练习，或把 GitHub README 写清楚并制作配图。
 
 ## 选一个 Skill
 
@@ -10,6 +10,7 @@
 | --- | --- | --- | --- |
 | [`owl-analyze`](./skills/owl-analyze/SKILL.md) | Ready | 从第一性原理分析需求、方案和故障，核对关键假设，给出可行的替代方案 | [阅读指南](./docs/owl-analyze/README.md) |
 | [`owl-beautify-readme`](./skills/owl-beautify-readme/SKILL.md) | Ready | 审计或改版 GitHub README，制作 SVG、混合合成图或 GIF | [阅读指南](./docs/owl-beautify-readme/README.md) |
+| [`owl-learn`](./skills/owl-learn/SKILL.md) | Ready | 规划学习路线，用具体案例引导自主练习，根据结果纠偏并接续进度 | [阅读指南](./docs/owl-learn/README.md) |
 | [`owl-prompt`](./skills/owl-prompt/SKILL.md) | Ready | 优化对话或 TXT 中的提示词，按需明确目标、职责和边界 | [阅读指南](./docs/owl-prompt/README.md) |
 
 ## 安装与使用
